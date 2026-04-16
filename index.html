@@ -5,6 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Page</title>
 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        header,
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 1rem 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        .form-section {
+            max-width: 480px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font: inherit;
+        }
+
+        button {
+            background-color: #222;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+
     <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,6 +95,35 @@
         <section>
             <h2>Welcome</h2>
             <p>This is a basic HTML page structure.</p>
+        </section>
+
+        <section class="form-section">
+            <h2>User Information</h2>
+            <form>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Telephone Number</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="Enter your telephone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="nationality">Nationality</label>
+                    <select id="nationality" name="nationality">
+                        <option value="">Select your nationality</option>
+                        <option value="american">American</option>
+                        <option value="british">British</option>
+                        <option value="canadian">Canadian</option>
+                        <option value="indian">Indian</option>
+                        <option value="nigerian">Nigerian</option>
+                    </select>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
         </section>
     </main>
 
