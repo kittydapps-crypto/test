@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Page</title>
+    <title>My Website | Blog</title>
 
     <style>
         body {
@@ -34,6 +34,101 @@
 
         main {
             padding: 2rem;
+        }
+
+        .section-header {
+            max-width: 640px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2,
+        .featured-post h3,
+        .blog-card h3 {
+            margin-top: 0;
+        }
+
+        .eyebrow,
+        .post-category {
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            margin: 0 0 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .blog-section {
+            max-width: 1100px;
+            margin: 2rem auto;
+        }
+
+        .featured-post,
+        .blog-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .featured-post {
+            align-items: center;
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-button {
+            width: auto;
+        }
+
+        .filter-button.active {
+            background-color: #666;
+        }
+
+        .blog-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .blog-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card[hidden] {
+            display: none;
+        }
+
+        .post-details {
+            color: #222;
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        .post-details p {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+        .post-details summary {
+            cursor: pointer;
+        }
+
+        .empty-state {
+            background-color: #fff;
+            border: 1px dashed #bbb;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
         }
 
         .form-section {
@@ -71,10 +166,24 @@
             cursor: pointer;
             border: none;
         }
-    </style>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css">
+        button:hover,
+        button:focus-visible {
+            background-color: #444;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                padding: 1rem;
+            }
+
+            nav ul,
+            .featured-post {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -85,6 +194,7 @@
             <ul>
                 <li><a href="#">Home</a></li>
                 <li><a href="#">About</a></li>
+                <li><a href="#blog">Blog</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>
         </nav>
@@ -95,6 +205,73 @@
         <section>
             <h2>Welcome</h2>
             <p>This is a basic HTML page structure.</p>
+        </section>
+
+        <section class="blog-section" id="blog" aria-labelledby="blog-heading">
+            <div class="section-header">
+                <p class="eyebrow">Latest articles</p>
+                <h2 id="blog-heading">From the blog</h2>
+                <p>Read updates, practical tips, and ideas from our team.</p>
+            </div>
+
+            <article class="featured-post">
+                <div>
+                    <p class="post-category">Featured</p>
+                    <h3>How to build a simple, welcoming website</h3>
+                    <p>
+                        Start with clear structure, helpful content, and a few focused calls to action
+                        that guide visitors through your page.
+                    </p>
+                    <details class="post-details">
+                        <summary>Read article</summary>
+                        <p>
+                            A good homepage introduces the site quickly, explains what visitors can do next,
+                            and keeps forms short enough that people feel comfortable completing them.
+                        </p>
+                    </details>
+                </div>
+            </article>
+
+            <div class="blog-controls" aria-label="Filter blog posts by category">
+                <button class="filter-button active" type="button" data-category="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-category="news" aria-pressed="false">News</button>
+                <button class="filter-button" type="button" data-category="tips" aria-pressed="false">Tips</button>
+                <button class="filter-button" type="button" data-category="stories" aria-pressed="false">Stories</button>
+            </div>
+
+            <div class="blog-grid" aria-live="polite">
+                <article class="blog-card" data-category="news">
+                    <p class="post-category">News</p>
+                    <h3>What is new this month</h3>
+                    <p>Catch up on recent announcements, site updates, and what we are planning next.</p>
+                    <details class="post-details">
+                        <summary>Read more</summary>
+                        <p>We added a blog area, improved navigation, and made the page easier to scan.</p>
+                    </details>
+                </article>
+
+                <article class="blog-card" data-category="tips">
+                    <p class="post-category">Tips</p>
+                    <h3>Five tips for better contact forms</h3>
+                    <p>Make forms easier to complete with clear labels, useful placeholders, and fewer fields.</p>
+                    <details class="post-details">
+                        <summary>Read more</summary>
+                        <p>Ask only for what you need, group related fields, and make every label specific.</p>
+                    </details>
+                </article>
+
+                <article class="blog-card" data-category="stories">
+                    <p class="post-category">Stories</p>
+                    <h3>Behind the scenes of our homepage</h3>
+                    <p>A short look at how simple content blocks can make a page feel more complete.</p>
+                    <details class="post-details">
+                        <summary>Read more</summary>
+                        <p>The page now has a clearer content path from welcome message to articles to contact form.</p>
+                    </details>
+                </article>
+            </div>
+
+            <p class="empty-state" hidden>No blog posts match this category yet.</p>
         </section>
 
         <section class="form-section">
@@ -131,8 +308,34 @@
     <footer>
         <p>&copy; 2026 My Website</p>
     </footer>
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const blogCards = document.querySelectorAll('.blog-card');
+        const emptyState = document.querySelector('.empty-state');
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const selectedCategory = button.dataset.category;
+                let visiblePosts = 0;
+
+                filterButtons.forEach((filterButton) => {
+                    const isActive = filterButton === button;
+                    filterButton.classList.toggle('active', isActive);
+                    filterButton.setAttribute('aria-pressed', String(isActive));
+                });
+
+                blogCards.forEach((card) => {
+                    const shouldShow = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+                    card.hidden = !shouldShow;
+
+                    if (shouldShow) {
+                        visiblePosts += 1;
+                    }
+                });
+
+                emptyState.hidden = visiblePosts > 0;
+            });
+        });
+    </script>
 </body>
 </html>
